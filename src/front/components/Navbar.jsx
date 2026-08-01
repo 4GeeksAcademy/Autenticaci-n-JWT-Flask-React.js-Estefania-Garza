@@ -1,19 +1,59 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 
 export const Navbar = () => {
+    const navigate = useNavigate();
+    const location = useLocation();
+    const token = sessionStorage.getItem("token");
 
-	return (
-		<nav className="navbar navbar-light bg-light">
-			<div className="container">
-				<Link to="/">
-					<span className="navbar-brand mb-0 h1">React Boilerplate</span>
-				</Link>
-				<div className="ml-auto">
-					<Link to="/demo">
-						<button className="btn btn-primary">Check the Context in action</button>
-					</Link>
-				</div>
-			</div>
-		</nav>
-	);
+    const handleLogout = () => {
+        sessionStorage.removeItem("token");
+        navigate("/login");
+    };
+
+    return (
+        <nav className="navbar navbar-expand-lg bg-light">
+            <div className="container">
+                <Link className="navbar-brand" to="/">
+                    Autenticación JWT
+                </Link>
+
+                <div className="d-flex gap-2">
+                    {token ? (
+                        <>
+                            <Link
+                                className="btn btn-outline-primary"
+                                to="/private"
+                            >
+                                Área privada
+                            </Link>
+
+                            <button
+                                type="button"
+                                className="btn btn-danger"
+                                onClick={handleLogout}
+                            >
+                                Cerrar sesión
+                            </button>
+                        </>
+                    ) : (
+                        <>
+                            <Link
+                                className="btn btn-outline-primary"
+                                to="/login"
+                            >
+                                Iniciar sesión
+                            </Link>
+
+                            <Link
+                                className="btn btn-primary"
+                                to="/signup"
+                            >
+                                Registrarse
+                            </Link>
+                        </>
+                    )}
+                </div>
+            </div>
+        </nav>
+    );
 };
